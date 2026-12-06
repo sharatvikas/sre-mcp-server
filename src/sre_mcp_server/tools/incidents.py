@@ -43,7 +43,7 @@ class IncidentToolHandler(BaseToolHandler):
                     "Optionally filter by label (e.g. severity=critical, service=payments-api). "
                     "Returns alert name, labels, annotations, and how long it has been firing."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "filter_label": {
@@ -65,7 +65,7 @@ class IncidentToolHandler(BaseToolHandler):
                     "Use this to suppress noisy alerts during maintenance windows or known incidents. "
                     "Returns the silence ID."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["matchers", "duration_minutes", "comment"],
                     "properties": {
@@ -107,7 +107,7 @@ class IncidentToolHandler(BaseToolHandler):
                     "Use this when an automated system detects an issue that needs human response "
                     "and AlertManager has not already triggered the escalation."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["title", "service_id", "severity"],
                     "properties": {
@@ -141,7 +141,7 @@ class IncidentToolHandler(BaseToolHandler):
                     "Retrieve a PagerDuty incident and its log entries / timeline. "
                     "Useful for writing postmortems or understanding response gaps."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["incident_id"],
                     "properties": {

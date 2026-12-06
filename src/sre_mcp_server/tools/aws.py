@@ -25,7 +25,7 @@ class AWSTools(BaseToolHandler):
             Tool(
                 name="get_cloudwatch_alarms",
                 description="List CloudWatch alarms in ALARM state for an AWS account/region.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "region": {
@@ -48,7 +48,7 @@ class AWSTools(BaseToolHandler):
             Tool(
                 name="get_ec2_instance_status",
                 description="Get EC2 instance status checks and state.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "instance_ids": {
@@ -63,7 +63,7 @@ class AWSTools(BaseToolHandler):
             Tool(
                 name="describe_asg",
                 description="Describe an Auto Scaling Group — instance count, health, and recent activity.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {

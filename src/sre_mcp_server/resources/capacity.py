@@ -30,7 +30,7 @@ async def get_capacity_resource() -> Resource:
             "Read this at the start of any capacity planning or rightsizing "
             "discussion to understand the current state before making recommendations."
         ),
-        mimeType="application/json",
+        mime_type="application/json",
     )
 
 

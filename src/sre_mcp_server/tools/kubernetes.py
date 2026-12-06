@@ -50,7 +50,7 @@ class KubernetesTools(BaseToolHandler):
                     "Get status, conditions, events, and container states for a Kubernetes pod. "
                     "Useful for diagnosing CrashLoopBackOff, OOMKill, and pending pods."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {"type": "string", "description": "Pod name"},
@@ -66,7 +66,7 @@ class KubernetesTools(BaseToolHandler):
             Tool(
                 name="list_pods",
                 description="List pods in a namespace with their status and age.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "namespace": {"type": "string", "default": "default"},
@@ -84,7 +84,7 @@ class KubernetesTools(BaseToolHandler):
             Tool(
                 name="get_pod_logs",
                 description="Fetch recent logs from a pod container.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {"type": "string"},
@@ -111,7 +111,7 @@ class KubernetesTools(BaseToolHandler):
             Tool(
                 name="list_recent_events",
                 description="List recent Kubernetes warning events in a namespace.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "namespace": {"type": "string", "default": "default"},
@@ -126,7 +126,7 @@ class KubernetesTools(BaseToolHandler):
             Tool(
                 name="describe_deployment",
                 description="Get deployment spec, rollout status, and recent replica set history.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {"type": "string"},
@@ -138,7 +138,7 @@ class KubernetesTools(BaseToolHandler):
             Tool(
                 name="get_node_status",
                 description="Show node resource usage, conditions, and taints.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {

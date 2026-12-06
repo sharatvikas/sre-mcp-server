@@ -5,13 +5,23 @@ import logging
 import os
 
 import structlog
-from mcp.server import Server
+from mcp.server import Server, ServerRequestContext
 from mcp.server.stdio import stdio_server
 from mcp.types import (
+    CallToolRequestParams,
+    CallToolResult,
+    GetPromptRequestParams,
     GetPromptResult,
+    ListPromptsResult,
+    ListResourcesResult,
+    ListToolsResult,
+    PaginatedRequestParams,
     Prompt,
+    ReadResourceRequestParams,
+    ReadResourceResult,
     Resource,
     TextContent,
+    TextResourceContents,
     Tool,
 )
 
@@ -52,8 +62,6 @@ from sre_mcp_server.tools.runbooks import RunbookTools
 
 log = structlog.get_logger()
 
-app = Server("sre-mcp-server")
-
 # Initialize tool handlers
 _pd = PagerDutyTools()
 _grafana = GrafanaTools()
@@ -69,7 +77,6 @@ _deployments = DeploymentToolHandler()
 _ALL_TOOLS = [_pd, _grafana, _k8s, _aws, _runbooks, _oncall, _capacity, _correlation, _incidents, _deployments]
 
 
-@app.list_tools()
 async def list_tools() -> list[Tool]:
     tools = []
     for handler in _ALL_TOOLS:
@@ -77,7 +84,6 @@ async def list_tools() -> list[Tool]:
     return tools
 
 
-@app.call_tool()
 async def call_tool(name: str, arguments: dict) -> list[TextContent]:
     log.info("tool_call", tool=name, args=list(arguments.keys()))
     for handler in _ALL_TOOLS:
@@ -87,13 +93,11 @@ async def call_tool(name: str, arguments: dict) -> list[TextContent]:
     raise ValueError(f"Unknown tool: {name}")
 
 
-@app.list_prompts()
 async def list_prompts() -> list[Prompt]:
     """Expose structured SRE workflow prompts to MCP clients."""
     return ALL_PROMPTS
 
 
-@app.get_prompt()
 async def handle_get_prompt(name: str, arguments: dict | None) -> GetPromptResult:
     """Return the prompt messages for the given prompt name."""
     log.info("prompt_get", prompt=name, args=list((arguments or {}).keys()))
@@ -107,7 +111,6 @@ _SLO_SERVICES = [
 ]
 
 
-@app.list_resources()
 async def list_resources() -> list[Resource]:
     """Expose MCP resources that Claude can read for ambient context."""
     return [
@@ -121,7 +124,6 @@ async def list_resources() -> list[Resource]:
     ]
 
 
-@app.read_resource()
 async def read_resource(uri) -> str:
     """Return the content of the requested MCP resource."""
     # The MCP SDK passes a pydantic AnyUrl — normalize to str for routing.
@@ -147,6 +149,57 @@ async def read_resource(uri) -> str:
             return await read_cloudwatch_alarms()
         case _:
             raise ValueError(f"Unknown resource URI: {uri}")
+
+
+# ── MCP v2 handlers: thin adapters over the plain functions above ─────────────
+
+
+async def _on_list_tools(
+    ctx: ServerRequestContext, params: PaginatedRequestParams | None
+) -> ListToolsResult:
+    return ListToolsResult(tools=await list_tools())
+
+
+async def _on_call_tool(ctx: ServerRequestContext, params: CallToolRequestParams) -> CallToolResult:
+    try:
+        content = await call_tool(params.name, params.arguments or {})
+    except Exception as exc:  # v1 behaviour: tool failures go back to the model as is_error
+        return CallToolResult(content=[TextContent(type="text", text=str(exc))], is_error=True)
+    return CallToolResult(content=content)
+
+
+async def _on_list_prompts(
+    ctx: ServerRequestContext, params: PaginatedRequestParams | None
+) -> ListPromptsResult:
+    return ListPromptsResult(prompts=await list_prompts())
+
+
+async def _on_get_prompt(ctx: ServerRequestContext, params: GetPromptRequestParams) -> GetPromptResult:
+    return await handle_get_prompt(params.name, params.arguments)
+
+
+async def _on_list_resources(
+    ctx: ServerRequestContext, params: PaginatedRequestParams | None
+) -> ListResourcesResult:
+    return ListResourcesResult(resources=await list_resources())
+
+
+async def _on_read_resource(
+    ctx: ServerRequestContext, params: ReadResourceRequestParams
+) -> ReadResourceResult:
+    text = await read_resource(params.uri)
+    return ReadResourceResult(contents=[TextResourceContents(uri=params.uri, text=text)])
+
+
+app = Server(
+    "sre-mcp-server",
+    on_list_tools=_on_list_tools,
+    on_call_tool=_on_call_tool,
+    on_list_prompts=_on_list_prompts,
+    on_get_prompt=_on_get_prompt,
+    on_list_resources=_on_list_resources,
+    on_read_resource=_on_read_resource,
+)
 
 
 def main() -> None:

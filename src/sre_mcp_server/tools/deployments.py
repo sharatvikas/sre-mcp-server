@@ -65,7 +65,7 @@ class DeploymentToolHandler(BaseToolHandler):
                     "Returns whether the rollout is complete, in-progress, or stuck, "
                     "along with ready/desired replica counts and any failure conditions."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["deployment"],
                     "properties": {
@@ -81,7 +81,7 @@ class DeploymentToolHandler(BaseToolHandler):
                     "Shows revision number, change-cause annotation, and creation time. "
                     "Useful for identifying which commit or CI job triggered a change."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["deployment"],
                     "properties": {
@@ -98,7 +98,7 @@ class DeploymentToolHandler(BaseToolHandler):
                     "Use revision=0 to roll back to the immediately preceding revision. "
                     "Returns the new rollout status after initiating the rollback."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["deployment"],
                     "properties": {
@@ -121,7 +121,7 @@ class DeploymentToolHandler(BaseToolHandler):
                     "Find Kubernetes Deployments that were recently updated across one or all namespaces. "
                     "Returns deployment name, namespace, ready/desired replicas, image tag, and age."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "namespace": {
@@ -142,7 +142,7 @@ class DeploymentToolHandler(BaseToolHandler):
                     "Shows which env vars exist in one but not the other, and values that differ. "
                     "Useful for debugging config drift between prod and staging."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["deployment_a", "deployment_b"],
                     "properties": {

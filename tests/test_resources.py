@@ -19,7 +19,7 @@ class TestIncidentsResource:
     def test_metadata(self):
         resource = incidents.get_incidents_resource()
         assert str(resource.uri) == "sre://incidents/active"
-        assert resource.mimeType == "application/json"
+        assert resource.mime_type == "application/json"
 
     async def test_read_returns_structured_incidents(self, httpx_mock):
         httpx_mock.add_response(

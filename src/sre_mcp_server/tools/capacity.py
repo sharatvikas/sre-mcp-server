@@ -27,7 +27,7 @@ class CapacityToolHandler(BaseToolHandler):
                     "Queries Prometheus for CPU/memory/storage trends and uses Claude to "
                     "generate a capacity planning recommendation with timelines."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["service"],
                     "properties": {
@@ -60,7 +60,7 @@ class CapacityToolHandler(BaseToolHandler):
                     "Get current resource headroom for all deployments in a namespace. "
                     "Returns which services are close to their limits and which are over-provisioned."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "namespace": {
@@ -81,7 +81,7 @@ class CapacityToolHandler(BaseToolHandler):
                     "Project infrastructure costs and resource needs at different growth rates. "
                     "Combines current spend from AWS Cost Explorer with utilization trends."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["growth_pct", "horizon_months"],
                     "properties": {

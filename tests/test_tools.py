@@ -101,7 +101,7 @@ class TestGrafanaTools:
         tool = next(
             t for t in await handler.get_tools() if t.name == "query_metrics"
         )
-        assert "query" in tool.inputSchema["required"]
+        assert "query" in tool.input_schema["required"]
 
     async def test_query_metrics_formats_series(self, handler, httpx_mock):
         httpx_mock.add_response(
