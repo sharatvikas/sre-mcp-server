@@ -263,4 +263,4 @@ MIT — see [LICENSE](LICENSE).
 
 ---
 
-*Built by a Staff SRE tired of doing the same thing manually at 2am.*
+*Built by a Principal Cloud Engineer (and long-time SRE) tired of doing the same thing manually at 2am.*
