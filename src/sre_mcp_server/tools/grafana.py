@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime, timedelta
+from typing import ClassVar
 
 import httpx
 from mcp.types import Tool
@@ -12,7 +13,7 @@ from sre_mcp_server.tools.base import BaseToolHandler
 
 
 class GrafanaTools(BaseToolHandler):
-    TOOL_NAMES = {"query_metrics", "get_dashboard_url", "list_firing_alerts"}
+    TOOL_NAMES: ClassVar[set[str]] = {"query_metrics", "get_dashboard_url", "list_firing_alerts"}
 
     def __init__(self) -> None:
         url = os.environ.get("GRAFANA_URL", "http://localhost:3000").rstrip("/")
@@ -98,7 +99,7 @@ class GrafanaTools(BaseToolHandler):
     async def _query_metrics(
         self, query: str, time_range: str = "1h", step: str = "auto"
     ) -> str:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         range_map = {"5m": 300, "15m": 900, "1h": 3600, "6h": 21600, "24h": 86400, "7d": 604800}
         seconds = range_map.get(time_range, 3600)
         start = now - timedelta(seconds=seconds)
@@ -143,10 +144,10 @@ class GrafanaTools(BaseToolHandler):
 
             values = series.get("values", [series.get("value")])
             if values and isinstance(values[-1], (list, tuple)):
-                ts, val = values[-1]
+                _ts, val = values[-1]
                 lines.append(f"  {header}: {val} (latest)")
             elif series.get("value"):
-                ts, val = series["value"]
+                _ts, val = series["value"]
                 lines.append(f"  {header}: {val}")
 
         if len(result) > 10:

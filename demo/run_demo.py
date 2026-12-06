@@ -42,7 +42,7 @@ os.environ.setdefault("SLO_SERVICES", "payments-api,checkout-api,auth-api")
 
 # Import the real server module. This constructs every tool handler and wires
 # the MCP callbacks exactly as the production entrypoint does.
-from sre_mcp_server import server  # noqa: E402
+from sre_mcp_server import server
 
 
 def rule(title: str) -> None:
@@ -70,7 +70,7 @@ async def show_surface() -> None:
 
     sub(f"RESOURCES — {len(resources)} registered")
     for r in resources:
-        print(f"  • {str(r.uri):<28} {r.name}")
+        print(f"  • {r.uri!s:<28} {r.name}")
 
     sub(f"PROMPTS — {len(prompts)} registered")
     for p in prompts:
@@ -84,7 +84,7 @@ async def show_surface() -> None:
 
 async def live_grafana_resource() -> None:
     rule("2. LIVE READ — Grafana alert-rule catalog  [REAL, admin/admin @ :3000]")
-    print(f"Resource URI : sre://alerts/rules")
+    print("Resource URI : sre://alerts/rules")
     print(f"Grafana      : {GRAFANA_BASE}  (auth: HTTP basic admin/admin)")
     print("Handler      : sre_mcp_server.resources.alert_rules.read_alert_rules()\n")
 

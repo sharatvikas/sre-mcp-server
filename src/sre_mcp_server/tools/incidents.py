@@ -10,7 +10,7 @@ Provides:
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -199,8 +199,8 @@ class IncidentToolHandler(BaseToolHandler):
             firing_since = ""
             if starts_at:
                 try:
-                    t = datetime.fromisoformat(starts_at.replace("Z", "+00:00"))
-                    delta = datetime.now(timezone.utc) - t
+                    t = datetime.fromisoformat(starts_at)
+                    delta = datetime.now(UTC) - t
                     minutes = int(delta.total_seconds() / 60)
                     firing_since = f" (firing {minutes}m)"
                 except Exception:
@@ -226,7 +226,7 @@ class IncidentToolHandler(BaseToolHandler):
         comment = args["comment"]
         created_by = args.get("created_by", "sre-mcp-bot")
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         ends_at = now + timedelta(minutes=duration_minutes)
 
         payload = {

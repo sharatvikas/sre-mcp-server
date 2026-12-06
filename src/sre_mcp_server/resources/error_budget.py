@@ -14,7 +14,6 @@ from typing import Any
 import httpx
 from mcp.types import Resource
 
-
 GRAFANA_URL = os.environ.get("GRAFANA_URL", "http://localhost:3000")
 GRAFANA_TOKEN = os.environ.get("GRAFANA_TOKEN", "")
 PROMETHEUS_URL = os.environ.get("PROMETHEUS_URL", "http://localhost:9090")
@@ -79,7 +78,7 @@ async def _fetch_from_prometheus() -> dict[str, Any]:
     _add("error_rate_1h", error_rate_1h)
 
     # Classify budget status
-    for svc, metrics in services.items():
+    for metrics in services.values():
         fast = metrics.get("fast_burn_rate", 0)
         slow = metrics.get("slow_burn_rate", 0)
         err_1h = metrics.get("error_rate_1h", 0)

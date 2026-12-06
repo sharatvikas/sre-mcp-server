@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from mcp.types import Tool
@@ -32,6 +32,7 @@ def _run_kubectl(*args: str, timeout: int = 30) -> tuple[str, str, int]:
     try:
         proc = subprocess.run(
             cmd,
+            check=False,
             capture_output=True,
             text=True,
             timeout=timeout,
@@ -180,7 +181,7 @@ class DeploymentToolHandler(BaseToolHandler):
         )
 
         # Get replica counts from deployment JSON
-        d_stdout, _, d_rc = _run_kubectl(
+        d_stdout, _, _d_rc = _run_kubectl(
             "get", "deployment", deployment, "-n", ns,
             "-o", "jsonpath={.status.readyReplicas}/{.status.replicas}/{.status.updatedReplicas}",
         )
@@ -275,7 +276,7 @@ class DeploymentToolHandler(BaseToolHandler):
         except json.JSONDecodeError:
             return f"Failed to parse deployment list: {stdout[:200]}"
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         cutoff_hours = hours
         results = []
 
@@ -292,7 +293,7 @@ class DeploymentToolHandler(BaseToolHandler):
 
             if last_updated:
                 try:
-                    dt = datetime.fromisoformat(last_updated.replace("Z", "+00:00"))
+                    dt = datetime.fromisoformat(last_updated)
                     age_hours = (now - dt).total_seconds() / 3600
                     if age_hours > cutoff_hours:
                         continue

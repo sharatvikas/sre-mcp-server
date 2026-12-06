@@ -17,7 +17,6 @@ from mcp.types import Tool
 
 from sre_mcp_server.tools.base import BaseToolHandler
 
-
 _ALERTMANAGER_URL = os.environ.get("ALERTMANAGER_URL", "http://localhost:9093")
 _ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 

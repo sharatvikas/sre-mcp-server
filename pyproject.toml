@@ -42,3 +42,7 @@ target-version = "py311"
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+
+[tool.ruff.lint]
+# Tool handlers deliberately turn any failure into a readable message for the model.
+ignore = ["BLE001", "S110"]

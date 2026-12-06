@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import MagicMock, patch
 
 import httpx
 from botocore.exceptions import ClientError
 
 from sre_mcp_server.resources import alert_rules, cloudwatch, incidents, oncall
-
 
 # ── Active incidents (PagerDuty) ──────────────────────────────────────────────
 
@@ -240,8 +239,8 @@ class TestCloudWatchResource:
         assert str(resource.uri) == "sre://cloudwatch/alarms"
 
     async def test_read_returns_firing_and_recent(self):
-        now = datetime(2026, 7, 5, 12, 0, tzinfo=timezone.utc)
-        old = datetime(2026, 7, 1, 12, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 7, 5, 12, 0, tzinfo=UTC)
+        old = datetime(2026, 7, 1, 12, 0, tzinfo=UTC)
         mock_cw = MagicMock()
         mock_cw.describe_alarms.side_effect = [
             {"MetricAlarms": [_alarm("rds-cpu-high", "ALARM", now)]},

@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone, timedelta
+from datetime import UTC, datetime, timedelta
+from typing import ClassVar
 
 import httpx
 from mcp.types import Tool
@@ -14,7 +15,7 @@ from sre_mcp_server.tools.base import BaseToolHandler
 class PagerDutyTools(BaseToolHandler):
     """Tools for interacting with PagerDuty."""
 
-    TOOL_NAMES = {
+    TOOL_NAMES: ClassVar[set[str]] = {
         "get_active_incidents",
         "get_incident_details",
         "get_oncall_schedule",
@@ -145,8 +146,8 @@ class PagerDutyTools(BaseToolHandler):
 
         lines = [f"ACTIVE INCIDENTS ({len(incidents)} total)\n{'═' * 50}"]
         for inc in incidents:
-            created = datetime.fromisoformat(inc["created_at"].replace("Z", "+00:00"))
-            age = datetime.now(timezone.utc) - created
+            created = datetime.fromisoformat(inc["created_at"])
+            age = datetime.now(UTC) - created
             age_str = _format_duration(age)
 
             assignees = ", ".join(

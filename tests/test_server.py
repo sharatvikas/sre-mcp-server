@@ -14,7 +14,6 @@ from pydantic import AnyUrl
 
 from sre_mcp_server import server
 
-
 # ── Tool registration ────────────────────────────────────────────────────────
 
 
