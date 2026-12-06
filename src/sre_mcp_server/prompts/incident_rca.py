@@ -19,7 +19,6 @@ from mcp.types import (
     TextContent,
 )
 
-
 PROMPT_DEFINITIONS: list[Prompt] = [
     Prompt(
         name="incident_rca",

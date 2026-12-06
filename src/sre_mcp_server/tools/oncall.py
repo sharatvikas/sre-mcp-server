@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -117,7 +117,7 @@ class OnCallToolHandler(BaseToolHandler):
             schedule_id = schedule["id"]
 
             # Get current on-call
-            now = datetime.now(timezone.utc).isoformat()
+            now = datetime.now(UTC).isoformat()
             oncall_resp = await client.get(
                 "https://api.pagerduty.com/oncalls",
                 headers=headers,
@@ -156,7 +156,7 @@ class OnCallToolHandler(BaseToolHandler):
         }
 
         # Fetch recent incidents
-        since = datetime.now(timezone.utc)
+        since = datetime.now(UTC)
         from datetime import timedelta
         since = (since - timedelta(hours=lookback_hours)).isoformat()
 
@@ -185,7 +185,7 @@ class OnCallToolHandler(BaseToolHandler):
 
 {service_filter}
 Lookback window: {lookback_hours} hours
-Current time: {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}
+Current time: {datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC')}
 
 Active/recent incidents:
 {incident_text}

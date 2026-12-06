@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from typing import ClassVar
 
 from mcp.types import Tool
 
@@ -11,7 +12,7 @@ from sre_mcp_server.tools.base import BaseToolHandler
 
 
 class RunbookTools(BaseToolHandler):
-    TOOL_NAMES = {"search_runbooks", "get_runbook", "list_runbook_categories"}
+    TOOL_NAMES: ClassVar[set[str]] = {"search_runbooks", "get_runbook", "list_runbook_categories"}
 
     def __init__(self) -> None:
         self._runbook_dir = Path(

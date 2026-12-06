@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
@@ -118,7 +118,7 @@ class CapacityToolHandler(BaseToolHandler):
         if not grafana_url:
             return []
 
-        end = datetime.utcnow()
+        end = datetime.now(UTC)
         start = end - timedelta(days=30)
 
         async with httpx.AsyncClient() as client:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -12,7 +12,6 @@ from sre_mcp_server.tools.aws import AWSTools
 from sre_mcp_server.tools.grafana import GrafanaTools
 from sre_mcp_server.tools.pagerduty import PagerDutyTools
 from sre_mcp_server.tools.runbooks import RunbookTools
-
 
 # ── PagerDuty ─────────────────────────────────────────────────────────────────
 
@@ -28,7 +27,7 @@ class TestPagerDutyTools:
         assert not await handler.handles("query_metrics")
 
     async def test_get_active_incidents_formats_output(self, handler, httpx_mock):
-        created = (datetime.now(timezone.utc) - timedelta(hours=2)).strftime(
+        created = (datetime.now(UTC) - timedelta(hours=2)).strftime(
             "%Y-%m-%dT%H:%M:%SZ"
         )
         httpx_mock.add_response(

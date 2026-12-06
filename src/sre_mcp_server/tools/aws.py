@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+from typing import ClassVar
+
 import boto3
 from mcp.types import Tool
 
@@ -16,7 +18,7 @@ def _session() -> boto3.Session:
 
 
 class AWSTools(BaseToolHandler):
-    TOOL_NAMES = {"get_cloudwatch_alarms", "get_ec2_instance_status", "describe_asg"}
+    TOOL_NAMES: ClassVar[set[str]] = {"get_cloudwatch_alarms", "get_ec2_instance_status", "describe_asg"}
 
     async def get_tools(self) -> list[Tool]:
         return [

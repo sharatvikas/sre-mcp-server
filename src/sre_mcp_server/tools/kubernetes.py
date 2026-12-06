@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from typing import ClassVar
 
-from kubernetes import client as k8s_client, config as k8s_config
+from kubernetes import client as k8s_client
+from kubernetes import config as k8s_config
 from mcp.types import Tool
 
 from sre_mcp_server.tools.base import BaseToolHandler
@@ -31,7 +33,7 @@ _apps = k8s_client.AppsV1Api()
 
 
 class KubernetesTools(BaseToolHandler):
-    TOOL_NAMES = {
+    TOOL_NAMES: ClassVar[set[str]] = {
         "describe_pod",
         "list_pods",
         "get_pod_logs",
@@ -176,7 +178,7 @@ def _describe_pod(name: str, namespace: str = "default") -> str:
 
     start_time = pod.status.start_time
     if start_time:
-        age = datetime.now(timezone.utc) - start_time.replace(tzinfo=timezone.utc)
+        age = datetime.now(UTC) - start_time.replace(tzinfo=UTC)
         lines.append(f"Age:      {_fmt_age(age.total_seconds())}")
 
     lines.append("\nCONTAINERS:")
@@ -245,8 +247,8 @@ def _list_pods(
         age = "?"
         if pod.status.start_time:
             secs = (
-                datetime.now(timezone.utc)
-                - pod.status.start_time.replace(tzinfo=timezone.utc)
+                datetime.now(UTC)
+                - pod.status.start_time.replace(tzinfo=UTC)
             ).total_seconds()
             age = _fmt_age(secs)
 
