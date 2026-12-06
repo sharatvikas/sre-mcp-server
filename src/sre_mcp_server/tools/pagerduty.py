@@ -42,7 +42,7 @@ class PagerDutyTools(BaseToolHandler):
                     "Fetch currently open/acknowledged PagerDuty incidents. "
                     "Returns severity, title, affected service, assignee, and duration."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "urgency": {
@@ -67,7 +67,7 @@ class PagerDutyTools(BaseToolHandler):
                     "Get full details for a specific PagerDuty incident including "
                     "timeline, notes, and log entries."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "incident_id": {
@@ -81,7 +81,7 @@ class PagerDutyTools(BaseToolHandler):
             Tool(
                 name="get_oncall_schedule",
                 description="Show who is currently on-call for each escalation policy.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "schedule_ids": {
@@ -95,7 +95,7 @@ class PagerDutyTools(BaseToolHandler):
             Tool(
                 name="acknowledge_incident",
                 description="Acknowledge a PagerDuty incident on behalf of the on-call engineer.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "incident_id": {

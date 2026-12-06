@@ -26,7 +26,7 @@ class TestToolRegistration:
     async def test_every_tool_has_description_and_schema(self):
         for tool in await server.list_tools():
             assert tool.description and len(tool.description) > 10, tool.name
-            assert tool.inputSchema.get("type") == "object", tool.name
+            assert tool.input_schema.get("type") == "object", tool.name
 
     async def test_handlers_claim_only_their_own_tools(self):
         """Every listed tool must be claimed by exactly one handler."""
@@ -41,7 +41,7 @@ class TestToolRegistration:
 
     async def test_required_schema_fields_exist_in_properties(self):
         for tool in await server.list_tools():
-            schema = tool.inputSchema
+            schema = tool.input_schema
             props = schema.get("properties", {})
             for required in schema.get("required", []):
                 assert required in props, (

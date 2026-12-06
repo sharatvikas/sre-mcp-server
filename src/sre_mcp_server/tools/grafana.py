@@ -33,7 +33,7 @@ class GrafanaTools(BaseToolHandler):
                     "Execute a PromQL query against the Grafana-connected Prometheus datasource. "
                     "Returns time-series data or an instant vector."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "query": {
@@ -58,7 +58,7 @@ class GrafanaTools(BaseToolHandler):
             Tool(
                 name="get_dashboard_url",
                 description="Search for a Grafana dashboard by name and return its URL.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {
@@ -72,7 +72,7 @@ class GrafanaTools(BaseToolHandler):
             Tool(
                 name="list_firing_alerts",
                 description="List all currently firing Grafana-managed alerts.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "state": {

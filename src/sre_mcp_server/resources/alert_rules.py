@@ -33,7 +33,7 @@ def get_alert_rules_resource() -> Resource:
             "evaluation interval, labels, and annotations. Read this when "
             "reviewing alert coverage or explaining why an alert fired."
         ),
-        mimeType="application/json",
+        mime_type="application/json",
     )
 
 

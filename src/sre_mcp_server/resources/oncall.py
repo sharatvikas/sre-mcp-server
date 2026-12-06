@@ -35,7 +35,7 @@ def get_oncall_resource() -> Resource:
             "including escalation level and shift end time. Read this before "
             "recommending an escalation or drafting a shift handoff."
         ),
-        mimeType="application/json",
+        mime_type="application/json",
     )
 
 

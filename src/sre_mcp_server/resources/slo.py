@@ -79,7 +79,7 @@ def list_slo_resources(services: list[str]) -> list[Resource]:
             uri=f"sre://slos/{service}",
             name=f"SLO Status: {service}",
             description=f"Current SLO burn rate and error budget for {service}",
-            mimeType="text/plain",
+            mime_type="text/plain",
         )
         for service in services
     ]

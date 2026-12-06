@@ -27,7 +27,7 @@ class RunbookTools(BaseToolHandler):
                     "Search the runbook library by keyword. Returns matching runbook "
                     "titles, categories, and summaries."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "query": {
@@ -47,7 +47,7 @@ class RunbookTools(BaseToolHandler):
             Tool(
                 name="get_runbook",
                 description="Retrieve the full content of a specific runbook by name or path.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "name": {
@@ -61,7 +61,7 @@ class RunbookTools(BaseToolHandler):
             Tool(
                 name="list_runbook_categories",
                 description="List all available runbook categories and the number of runbooks in each.",
-                inputSchema={"type": "object", "properties": {}},
+                input_schema={"type": "object", "properties": {}},
             ),
         ]
 

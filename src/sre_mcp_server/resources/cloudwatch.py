@@ -35,7 +35,7 @@ def get_cloudwatch_resource() -> Resource:
             "alarms, with state reason and the metric each alarm watches. Read "
             "this when triaging AWS-side symptoms."
         ),
-        mimeType="application/json",
+        mime_type="application/json",
     )
 
 

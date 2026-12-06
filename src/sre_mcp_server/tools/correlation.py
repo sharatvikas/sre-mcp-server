@@ -64,7 +64,7 @@ class AlertCorrelationTools(BaseToolHandler):
                     "time window, and known causal dependency patterns. Returns "
                     "alert groups ranked by likely root cause priority."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "time_window_minutes": {
@@ -87,7 +87,7 @@ class AlertCorrelationTools(BaseToolHandler):
                     "Returns storm severity, affected services, and a noise reduction "
                     "recommendation (which alerts to page on, which to suppress)."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "storm_threshold": {
@@ -106,7 +106,7 @@ class AlertCorrelationTools(BaseToolHandler):
                     "the most likely root cause, affected blast radius, and recommended "
                     "first actions. Returns structured root cause analysis."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "alert_names": {

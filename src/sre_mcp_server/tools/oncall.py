@@ -30,7 +30,7 @@ class OnCallToolHandler(BaseToolHandler):
                     "Get who is currently on-call for a given service or schedule. "
                     "Returns name, email, Slack handle, and time remaining in their shift."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["schedule_name"],
                     "properties": {
@@ -48,7 +48,7 @@ class OnCallToolHandler(BaseToolHandler):
                     "Summarizes open incidents, recent alerts, pending action items, and known issues. "
                     "Uses Claude to synthesize and highlight what the incoming engineer needs to know first."
                 ),
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "properties": {
                         "services": {
@@ -67,7 +67,7 @@ class OnCallToolHandler(BaseToolHandler):
             Tool(
                 name="get_escalation_policy",
                 description="Get the escalation policy for a service, including all tiers and contacts.",
-                inputSchema={
+                input_schema={
                     "type": "object",
                     "required": ["service_name"],
                     "properties": {

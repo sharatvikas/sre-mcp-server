@@ -36,7 +36,7 @@ def get_incidents_resource() -> Resource:
             "with urgency, affected service, assignee, and age. Read this first "
             "in any incident-response or on-call conversation."
         ),
-        mimeType="application/json",
+        mime_type="application/json",
     )
 
 

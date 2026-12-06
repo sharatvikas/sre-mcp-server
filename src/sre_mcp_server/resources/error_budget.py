@@ -31,7 +31,7 @@ async def get_error_budget_resource() -> Resource:
             "services. Read this at the start of any capacity or SLO review to "
             "identify services at risk of burning their 30-day error budget."
         ),
-        mimeType="application/json",
+        mime_type="application/json",
     )
 
 
